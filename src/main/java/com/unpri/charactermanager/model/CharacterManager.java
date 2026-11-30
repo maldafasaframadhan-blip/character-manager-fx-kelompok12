@@ -4,13 +4,14 @@ import java.util.ArrayList;
 
 public class CharacterManager {
 
-    private final ArrayList<Character> characters = new ArrayList<>();
+    private final ArrayList<Character> characters =
+            new ArrayList<>();
 
     private static int totalCharacterCreated = 0;
 
-    // Menambahkan karakter baru.
-    // Mengembalikan false jika nama sudah digunakan.
+    // Menambahkan karakter
     public boolean addCharacter(Character character) {
+
         if (character == null) {
             throw new IllegalArgumentException(
                 "Karakter tidak boleh kosong."
@@ -27,8 +28,9 @@ public class CharacterManager {
         return true;
     }
 
-    // Memeriksa apakah nama karakter sudah digunakan.
+    // Memeriksa nama duplikat
     public boolean isNameTaken(String name) {
+
         if (name == null || name.trim().isEmpty()) {
             return false;
         }
@@ -42,8 +44,19 @@ public class CharacterManager {
         return false;
     }
 
-    // Mencari karakter berdasarkan nama.
+    // Mengambil semua karakter sesuai kontrak dosen
+    public ArrayList<Character> getCharacters() {
+        return new ArrayList<>(characters);
+    }
+
+    // Alias untuk kompatibilitas
+    public ArrayList<Character> getAllCharacters() {
+        return getCharacters();
+    }
+
+    // Mencari karakter
     public Character findByName(String name) {
+
         if (name == null || name.trim().isEmpty()) {
             return null;
         }
@@ -57,8 +70,9 @@ public class CharacterManager {
         return null;
     }
 
-    // Menghapus karakter berdasarkan nama.
+    // Menghapus karakter
     public boolean removeCharacter(String name) {
+
         Character character = findByName(name);
 
         if (character == null) {
@@ -69,23 +83,14 @@ public class CharacterManager {
         return true;
     }
 
-    // Menghitung jumlah karakter saat ini.
+    // Menghitung jumlah karakter
     public int getTotalCharacters() {
         return characters.size();
     }
 
-    // Mengambil salinan seluruh daftar karakter.
-    public ArrayList<Character> getAllCharacters() {
-        return new ArrayList<>(characters);
-    }
-
-    // Mempertahankan method lama.
-    public ArrayList<Character> getCharacters() {
-        return new ArrayList<>(characters);
-    }
-
-    // Menghitung rata-rata level karakter.
+    // Menghitung rata-rata level
     public double getAverageLevel() {
+
         if (characters.isEmpty()) {
             return 0.0;
         }
@@ -99,8 +104,9 @@ public class CharacterManager {
         return (double) totalLevel / characters.size();
     }
 
-    // Mencari karakter berdasarkan tipe.
+    // Mencari karakter berdasarkan tipe
     public ArrayList<Character> findByType(CharacterType type) {
+
         ArrayList<Character> result = new ArrayList<>();
 
         for (Character character : characters) {
@@ -112,8 +118,9 @@ public class CharacterManager {
         return result;
     }
 
-    // Mencari karakter dengan attack tertinggi.
+    // Mencari karakter dengan attack tertinggi
     public Character findStrongest() {
+
         if (characters.isEmpty()) {
             return null;
         }
@@ -121,7 +128,8 @@ public class CharacterManager {
         Character strongest = characters.get(0);
 
         for (Character character : characters) {
-            if (character.getAttackPower() > strongest.getAttackPower()) {
+            if (character.getAttackPower() >
+                    strongest.getAttackPower()) {
                 strongest = character;
             }
         }
@@ -129,8 +137,7 @@ public class CharacterManager {
         return strongest;
     }
 
-    // Mengambil jumlah seluruh objek karakter yang berhasil dibuat
-    // dan ditambahkan melalui manager.
+    // Menghitung total karakter yang berhasil ditambahkan
     public static int getTotalCharacterCreated() {
         return totalCharacterCreated;
     }

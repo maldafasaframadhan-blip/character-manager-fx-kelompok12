@@ -1,5 +1,6 @@
 package com.unpri.charactermanager.model;
 
+import java.util.Locale;
 import java.util.Objects;
 
 public class Character {
@@ -11,38 +12,31 @@ public class Character {
     private int attack;
     private int mana;
 
-    // Constructor dasar.
-    public Character(String name, CharacterType type) {
-        this.level = 1;
-        setName(name);
-        setType(type);
-        calculateStats();
-    }
-
-    // Constructor dengan level.
+    // Constructor utama sesuai CONTRACT.md
     public Character(String name, CharacterType type, int level) {
-        this.level = 1;
         setName(name);
         setType(type);
         setLevel(level);
+        this.mana = 0;
     }
 
-    // Constructor dengan level dan mana.
+    // Constructor tambahan untuk kompatibilitas
+    public Character(String name, CharacterType type) {
+        this(name, type, 1);
+    }
+
     public Character(String name, CharacterType type, int level, int mana) {
-        this.level = 1;
-        setName(name);
-        setType(type);
-        setLevel(level);
+        this(name, type, level);
         setMana(mana);
     }
 
-    // Menghitung statistik karakter berdasarkan level.
+    // Menghitung statistik karakter
     private void calculateStats() {
         hitPoints = 100 + (level * 20);
         attack = 10 + (level * 5);
     }
 
-    // Getter dan setter nama.
+    // Getter dan setter nama
     public String getName() {
         return name;
     }
@@ -63,7 +57,7 @@ public class Character {
         this.name = name.trim();
     }
 
-    // Getter dan setter tipe karakter.
+    // Getter dan setter tipe
     public CharacterType getType() {
         return type;
     }
@@ -84,7 +78,7 @@ public class Character {
         this.type = type;
     }
 
-    // Getter dan setter level.
+    // Getter dan setter level
     public int getLevel() {
         return level;
     }
@@ -106,22 +100,18 @@ public class Character {
         calculateStats();
     }
 
-    // Getter HP.
     public int getHitPoints() {
         return hitPoints;
     }
 
-    // Getter attack lama.
     public int getAttack() {
         return attack;
     }
 
-    // Getter attack sesuai kontrak TP16.
     public int getAttackPower() {
         return attack;
     }
 
-    // Getter dan setter mana.
     public int getMana() {
         return mana;
     }
@@ -136,12 +126,10 @@ public class Character {
         this.mana = mana;
     }
 
-    // Memeriksa apakah karakter masih hidup.
     public boolean isAlive() {
         return hitPoints > 0;
     }
 
-    // Menampilkan informasi karakter.
     @Override
     public String toString() {
         return "Character{" +
@@ -154,7 +142,7 @@ public class Character {
                 '}';
     }
 
-    // Membandingkan karakter berdasarkan nama.
+    // Karakter dianggap sama berdasarkan nama
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -172,6 +160,6 @@ public class Character {
 
     @Override
     public int hashCode() {
-        return Objects.hash(name.toLowerCase());
+        return Objects.hash(name.toLowerCase(Locale.ROOT));
     }
 }
