@@ -8,7 +8,9 @@ public class CharacterManager {
 
     private static int totalCharacterCreated = 0;
 
-    public void addCharacter(Character character) {
+    // Menambahkan karakter baru.
+    // Mengembalikan false jika nama sudah digunakan.
+    public boolean addCharacter(Character character) {
         if (character == null) {
             throw new IllegalArgumentException(
                 "Karakter tidak boleh kosong."
@@ -16,15 +18,16 @@ public class CharacterManager {
         }
 
         if (isNameTaken(character.getName())) {
-            throw new IllegalArgumentException(
-                "Nama karakter sudah digunakan."
-            );
+            return false;
         }
 
         characters.add(character);
         totalCharacterCreated++;
+
+        return true;
     }
 
+    // Memeriksa apakah nama karakter sudah digunakan.
     public boolean isNameTaken(String name) {
         if (name == null || name.trim().isEmpty()) {
             return false;
@@ -39,6 +42,7 @@ public class CharacterManager {
         return false;
     }
 
+    // Mencari karakter berdasarkan nama.
     public Character findByName(String name) {
         if (name == null || name.trim().isEmpty()) {
             return null;
@@ -53,6 +57,7 @@ public class CharacterManager {
         return null;
     }
 
+    // Menghapus karakter berdasarkan nama.
     public boolean removeCharacter(String name) {
         Character character = findByName(name);
 
@@ -64,18 +69,22 @@ public class CharacterManager {
         return true;
     }
 
+    // Menghitung jumlah karakter saat ini.
     public int getTotalCharacters() {
         return characters.size();
     }
 
+    // Mengambil salinan seluruh daftar karakter.
     public ArrayList<Character> getAllCharacters() {
         return new ArrayList<>(characters);
     }
 
+    // Mempertahankan method lama.
     public ArrayList<Character> getCharacters() {
         return new ArrayList<>(characters);
     }
 
+    // Menghitung rata-rata level karakter.
     public double getAverageLevel() {
         if (characters.isEmpty()) {
             return 0.0;
@@ -90,6 +99,7 @@ public class CharacterManager {
         return (double) totalLevel / characters.size();
     }
 
+    // Mencari karakter berdasarkan tipe.
     public ArrayList<Character> findByType(CharacterType type) {
         ArrayList<Character> result = new ArrayList<>();
 
@@ -102,6 +112,7 @@ public class CharacterManager {
         return result;
     }
 
+    // Mencari karakter dengan attack tertinggi.
     public Character findStrongest() {
         if (characters.isEmpty()) {
             return null;
@@ -110,7 +121,7 @@ public class CharacterManager {
         Character strongest = characters.get(0);
 
         for (Character character : characters) {
-            if (character.getAttack() > strongest.getAttack()) {
+            if (character.getAttackPower() > strongest.getAttackPower()) {
                 strongest = character;
             }
         }
@@ -118,6 +129,8 @@ public class CharacterManager {
         return strongest;
     }
 
+    // Mengambil jumlah seluruh objek karakter yang berhasil dibuat
+    // dan ditambahkan melalui manager.
     public static int getTotalCharacterCreated() {
         return totalCharacterCreated;
     }
