@@ -6,125 +6,176 @@
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.unpri.charactermanager.controller.CharacterController"
-            prefWidth="900"
-            prefHeight="600"
-            style="-fx-background-color: #172033;">
+            prefWidth="1000.0"
+            prefHeight="650.0"
+            style="-fx-background-color: #141b2d;">
 
     <!-- HEADER -->
     <top>
-        <HBox alignment="CENTER_LEFT"
-              style="-fx-padding: 25;
-                     -fx-background-color: #263449;">
+        <VBox spacing="6"
+              alignment="CENTER_LEFT"
+              style="-fx-background-color: #232d44; -fx-padding: 22 30 22 30;">
 
-            <VBox spacing="5">
-                <Label text="CHARACTER MANAGER"
-                       style="-fx-font-size: 25px;
+            <Label text="CHARACTER MANAGER"
+                   style="-fx-font-size: 27px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Label text="Manage your characters, roles, and levels"
+                   style="-fx-font-size: 13px;
+                          -fx-text-fill: #aab8d0;"/>
+        </VBox>
+    </top>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <HBox spacing="25"
+              style="-fx-padding: 25;">
+
+            <!-- FORM PANEL -->
+            <VBox spacing="18"
+                  prefWidth="300"
+                  minWidth="270"
+                  style="-fx-background-color: #232d44;
+                         -fx-background-radius: 12;
+                         -fx-padding: 22;">
+
+                <Label text="ADD CHARACTER"
+                       style="-fx-font-size: 18px;
                               -fx-font-weight: bold;
                               -fx-text-fill: white;"/>
 
-                <Label text="Kelola karakter game Anda"
-                       style="-fx-font-size: 14px;
-                              -fx-text-fill: #aab7ca;"/>
+                <Separator/>
+
+                <Label text="Character Name"
+                       style="-fx-text-fill: #dce5f5;"/>
+
+                <TextField fx:id="nameField"
+                           promptText="Enter character name"
+                           style="-fx-background-color: #35445f;
+                                  -fx-text-fill: white;
+                                  -fx-prompt-text-fill: #aab8d0;
+                                  -fx-background-radius: 7;
+                                  -fx-padding: 10;"/>
+
+                <Label text="Character Type"
+                       style="-fx-text-fill: #dce5f5;"/>
+
+                <ChoiceBox fx:id="typeChoiceBox"
+                           maxWidth="Infinity"
+                           style="-fx-background-color: #35445f;"/>
+
+                <Label text="Character Level"
+                       style="-fx-text-fill: #dce5f5;"/>
+
+                <TextField fx:id="levelField"
+                           promptText="Enter level (1-99)"
+                           style="-fx-background-color: #35445f;
+                                  -fx-text-fill: white;
+                                  -fx-prompt-text-fill: #aab8d0;
+                                  -fx-background-radius: 7;
+                                  -fx-padding: 10;"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button fx:id="saveButton"
+                        text="SAVE CHARACTER"
+                        onAction="#handleSave"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #3678e5;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-padding: 12;
+                               -fx-background-radius: 7;
+                               -fx-cursor: hand;"/>
+
+                <Button fx:id="resetButton"
+                        text="RESET FORM"
+                        onAction="#handleReset"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #465570;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-padding: 12;
+                               -fx-background-radius: 7;
+                               -fx-cursor: hand;"/>
             </VBox>
 
-        </HBox>
-    </top>
+            <!-- CHARACTER LIST PANEL -->
+            <VBox spacing="18"
+                  HBox.hgrow="ALWAYS"
+                  style="-fx-background-color: #232d44;
+                         -fx-background-radius: 12;
+                         -fx-padding: 22;">
 
-    <!-- FORM DI SISI KIRI -->
-    <left>
-        <VBox spacing="15"
-              prefWidth="260"
-              style="-fx-padding: 25;
-                     -fx-background-color: #1e293b;">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="CHARACTER LIST"
+                           style="-fx-font-size: 20px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: white;"/>
 
-            <Label text="Tambah Karakter"
-                   style="-fx-font-size: 18px;
-                          -fx-font-weight: bold;
-                          -fx-text-fill: white;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
 
-            <Label text="Nama Karakter"
-                   style="-fx-text-fill: #cbd5e1;"/>
+                    <Label text="CHARACTERS"
+                           style="-fx-text-fill: #aab8d0;
+                                  -fx-font-size: 11px;"/>
+                </HBox>
 
-            <TextField fx:id="nameField"
-                       promptText="Masukkan nama karakter"/>
+                <Separator/>
 
-            <Label text="Tipe Karakter"
-                   style="-fx-text-fill: #cbd5e1;"/>
-
-            <ChoiceBox fx:id="typeChoiceBox"
-                       prefWidth="210"
-                       maxWidth="Infinity"/>
-
-            <Label text="Level"
-                   style="-fx-text-fill: #cbd5e1;"/>
-
-            <TextField fx:id="levelField"
-                       promptText="Masukkan level"/>
-
-            <Region VBox.vgrow="ALWAYS"/>
-
-            <Button fx:id="saveButton"
-                    text="Simpan Karakter"
-                    maxWidth="Infinity"
-                    onAction="#handleSave"
-                    style="-fx-background-color: #2563eb;
-                           -fx-text-fill: white;
-                           -fx-font-weight: bold;
-                           -fx-padding: 10;"/>
-
-            <Button fx:id="resetButton"
-                    text="Reset"
-                    maxWidth="Infinity"
-                    onAction="#handleReset"
-                    style="-fx-background-color: #475569;
-                           -fx-text-fill: white;
-                           -fx-padding: 10;"/>
-
-        </VBox>
-    </left>
-
-    <!-- DAFTAR KARAKTER DI TENGAH -->
-    <center>
-        <VBox spacing="15"
-              style="-fx-padding: 25;">
-
-            <Label text="Daftar Karakter"
-                   style="-fx-font-size: 20px;
-                          -fx-font-weight: bold;
-                          -fx-text-fill: white;"/>
-
-            <ScrollPane fitToWidth="true"
-                        VBox.vgrow="ALWAYS"
-                        style="-fx-background: #172033;
-                               -fx-background-color: #172033;">
-
-                <VBox fx:id="characterCardArea"
+                <!-- MAGE FILTER -->
+                <HBox alignment="CENTER_LEFT"
                       spacing="10"
-                      style="-fx-padding: 15;
-                             -fx-background-color: #172033;"/>
+                      style="-fx-background-color: #35445f;
+                             -fx-background-radius: 8;
+                             -fx-padding: 12;">
 
-            </ScrollPane>
+                    <CheckBox fx:id="mageOnlyCheckBox"
+                              text="Tampilkan karakter MAGE saja"
+                              style="-fx-text-fill: white;"/>
+                </HBox>
 
-        </VBox>
+                <!-- CHARACTER CARDS -->
+                <ScrollPane fitToWidth="true"
+                            VBox.vgrow="ALWAYS"
+                            style="-fx-background: transparent;
+                                   -fx-background-color: transparent;">
+
+                    <content>
+                        <VBox fx:id="characterCardArea"
+                              spacing="12"
+                              fillWidth="true"
+                              style="-fx-background-color: transparent;
+                                     -fx-padding: 5;"/>
+                    </content>
+                </ScrollPane>
+
+            </VBox>
+        </HBox>
     </center>
 
-    <!-- STATUS DI BAGIAN BAWAH -->
+    <!-- FOOTER -->
     <bottom>
         <HBox spacing="20"
               alignment="CENTER_LEFT"
-              style="-fx-padding: 15;
-                     -fx-background-color: #263449;">
+              style="-fx-background-color: #232d44;
+                     -fx-padding: 16 25 16 25;">
 
             <Label fx:id="statusBar"
-                   text="Aplikasi siap digunakan."
-                   style="-fx-text-fill: white;"
-                   HBox.hgrow="ALWAYS"/>
+                   text="Ready"
+                   style="-fx-text-fill: #aab8d0;"/>
 
-            <Label fx:id="averageLevelLabel"
-                   text="Rata-rata level: 0.0"
-                   style="-fx-text-fill: white;
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="AVERAGE LEVEL:"
+                   style="-fx-text-fill: #aab8d0;
                           -fx-font-weight: bold;"/>
 
+            <Label fx:id="averageLevelLabel"
+                   text="0.0"
+                   style="-fx-text-fill: #65a5ff;
+                          -fx-font-size: 16px;
+                          -fx-font-weight: bold;"/>
         </HBox>
     </bottom>
 
