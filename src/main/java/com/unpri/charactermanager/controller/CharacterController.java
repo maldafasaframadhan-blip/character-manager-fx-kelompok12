@@ -1,5 +1,8 @@
 package com.unpri.charactermanager.controller;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterManager;
 import com.unpri.charactermanager.model.CharacterType;
@@ -11,9 +14,6 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 public class CharacterController {
 
