@@ -5,11 +5,11 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.unpri.charactermanager.view.CharacterController"
+            fx:controller="com.unpri.charactermanager.controller.CharacterController"
             prefWidth="900" prefHeight="580"
             style="-fx-background-color: #111827;">
 
-    <!-- TOP: HBox sesuai kontrak -->
+    <!-- TOP: Header -->
     <top>
         <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-background-color: #111827;">
             <padding><Insets top="20" right="24" bottom="12" left="24"/></padding>
@@ -19,13 +19,10 @@
                 <Label text="Manage your characters, roles, and levels"
                        style="-fx-text-fill: #9ca3af; -fx-font-size: 13;"/>
             </VBox>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="countLabel" text="0 karakter"
-                   style="-fx-text-fill: #94a3b8; -fx-font-size: 13; -fx-font-weight: bold;"/>
         </HBox>
     </top>
 
-    <!-- LEFT: VBox Form Tambah Karakter -->
+    <!-- LEFT: Form Tambah Karakter -->
     <left>
         <VBox spacing="10" prefWidth="290"
               style="-fx-background-color: #1e293b; -fx-background-radius: 10;">
@@ -41,25 +38,24 @@
                        style="-fx-background-color: #334155; -fx-text-fill: #f9fafb; -fx-prompt-text-fill: #94a3b8; -fx-background-radius: 6; -fx-padding: 8 10;"/>
 
             <Label text="Character Type" style="-fx-text-fill: #cbd5e1; -fx-font-size: 12;"/>
-            <ComboBox fx:id="typeCombo" maxWidth="Infinity"
-                      style="-fx-background-color: #334155; -fx-background-radius: 6;"/>
+            <ChoiceBox fx:id="typeChoiceBox" maxWidth="Infinity"
+                       style="-fx-background-color: #334155; -fx-background-radius: 6;"/>
 
             <Label text="Character Level" style="-fx-text-fill: #cbd5e1; -fx-font-size: 12;"/>
-            <Spinner fx:id="levelSpinner" editable="true" maxWidth="Infinity"
-                     style="-fx-background-color: #334155; -fx-background-radius: 6;"/>
+            <TextField fx:id="levelField" promptText="Enter level (1-99)" onAction="#handleSave"
+                       style="-fx-background-color: #334155; -fx-text-fill: #f9fafb; -fx-prompt-text-fill: #94a3b8; -fx-background-radius: 6; -fx-padding: 8 10;"/>
 
-            <Label fx:id="messageLabel" text=" " wrapText="true"
-                   style="-fx-font-size: 12;"/>
+            <Button fx:id="saveButton" text="SAVE CHARACTER" maxWidth="Infinity" onAction="#handleSave"
+                    style="-fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 12; -fx-cursor: hand;">
+                <VBox.margin><Insets top="8"/></VBox.margin>
+            </Button>
 
-            <Button text="SAVE CHARACTER" maxWidth="Infinity" onAction="#handleSave"
-                    style="-fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 12; -fx-cursor: hand;"/>
-
-            <Button text="RESET FORM" maxWidth="Infinity" onAction="#handleReset"
+            <Button fx:id="resetButton" text="RESET FORM" maxWidth="Infinity" onAction="#handleReset"
                     style="-fx-background-color: #475569; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 12; -fx-cursor: hand;"/>
         </VBox>
     </left>
 
-    <!-- CENTER: Filter + ScrollPane + VBox Kartu -->
+    <!-- CENTER: Daftar Karakter -->
     <center>
         <VBox spacing="12" style="-fx-background-color: #1e293b; -fx-background-radius: 10;">
             <BorderPane.margin><Insets top="8" right="24" bottom="12" left="8"/></BorderPane.margin>
@@ -69,30 +65,23 @@
                    style="-fx-text-fill: #f9fafb; -fx-font-size: 16; -fx-font-weight: bold;"/>
             <Separator style="-fx-background-color: #475569;"/>
 
-            <HBox alignment="CENTER_LEFT"
-                  style="-fx-background-color: #334155; -fx-background-radius: 6; -fx-padding: 8 12;">
-                <CheckBox fx:id="mageOnlyCheck" text="Tampilkan karakter MAGE saja"
-                          selected="false" onAction="#handleFilter"
-                          style="-fx-text-fill: #f9fafb; -fx-font-size: 13;"/>
-            </HBox>
-
             <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
                         style="-fx-background: #1e293b; -fx-background-color: transparent;">
-                <VBox fx:id="cardsBox" spacing="8" style="-fx-background-color: #1e293b;">
+                <VBox fx:id="characterCardArea" spacing="10" style="-fx-background-color: #1e293b;">
                     <padding><Insets top="4" right="4" bottom="4" left="4"/></padding>
                 </VBox>
             </ScrollPane>
         </VBox>
     </center>
 
-    <!-- BOTTOM: HBox Bar Status + Rata-rata Level -->
+    <!-- BOTTOM: Bar Status + Rata-rata Level -->
     <bottom>
         <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-background-color: #0f172a;">
             <padding><Insets top="8" right="24" bottom="8" left="24"/></padding>
-            <Label fx:id="statusLabel" text="Total: 0 karakter  |  Siap"
+            <Label fx:id="statusBar" text="Siap"
                    style="-fx-text-fill: #cbd5e1; -fx-font-size: 12;"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Label fx:id="avgLevelLabel" text="Rata-rata Level: 0.0"
+            <Label fx:id="averageLevelLabel" text="Total: 0 | Rata-rata level: 0.00"
                    style="-fx-text-fill: #93c5fd; -fx-font-size: 12; -fx-font-weight: bold;"/>
         </HBox>
     </bottom>
