@@ -1,3 +1,4 @@
+
 package com.unpri.charactermanager.controller;
 
 import java.util.List;
@@ -8,7 +9,6 @@ import com.unpri.charactermanager.model.CharacterManager;
 import com.unpri.charactermanager.model.CharacterType;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
@@ -36,26 +36,18 @@ public class CharacterController {
     private Label averageLevelLabel;
 
     @FXML
-    private Button saveButton;
-
-    @FXML
-    private Button resetButton;
-
-    @FXML
     private CheckBox mageOnlyCheckBox;
 
     private CharacterManager manager;
 
-    // Inisialisasi pilihan tipe karakter
+    // Inisialisasi komponen JavaFX
     @FXML
     public void initialize() {
-
         typeChoiceBox.getItems().setAll(CharacterType.values());
         typeChoiceBox.setValue(CharacterType.WARRIOR);
 
-        // Listener untuk fitur filter MAGE
         mageOnlyCheckBox.selectedProperty().addListener(
-                (observable, oldValue, newValue) -> refreshList()
+            (observable, oldValue, newValue) -> refreshList()
         );
     }
 
@@ -89,7 +81,7 @@ public class CharacterController {
         return null;
     }
 
-    // Tombol Simpan
+    // Menambahkan karakter baru
     @FXML
     public void handleSave() {
 
@@ -130,9 +122,9 @@ public class CharacterController {
             }
 
             Character character = new Character(
-                    name.trim(),
-                    selectedType,
-                    level
+                name.trim(),
+                selectedType,
+                level
             );
 
             boolean berhasil = manager.addCharacter(character);
@@ -140,8 +132,8 @@ public class CharacterController {
             if (berhasil) {
 
                 statusBar.setText(
-                        "Karakter " + character.getName()
-                        + " berhasil ditambahkan."
+                    "Karakter " + character.getName()
+                    + " berhasil ditambahkan."
                 );
 
                 resetForm();
@@ -149,7 +141,9 @@ public class CharacterController {
 
             } else {
 
-                statusBar.setText("Nama karakter sudah digunakan.");
+                statusBar.setText(
+                    "Nama karakter sudah digunakan."
+                );
             }
 
         } catch (NumberFormatException e) {
@@ -162,7 +156,7 @@ public class CharacterController {
         }
     }
 
-    // Tombol Reset
+    // Mereset form
     @FXML
     public void handleReset() {
 
@@ -170,7 +164,6 @@ public class CharacterController {
         statusBar.setText("Form berhasil direset.");
     }
 
-    // Mengosongkan form
     private void resetForm() {
 
         nameField.clear();
@@ -178,7 +171,7 @@ public class CharacterController {
         typeChoiceBox.setValue(CharacterType.WARRIOR);
     }
 
-    // Memperbarui daftar karakter
+    // Menampilkan dan memperbarui daftar karakter
     public void refreshList() {
 
         if (manager == null) {
@@ -187,28 +180,26 @@ public class CharacterController {
 
         characterCardArea.getChildren().clear();
 
-        // Mengambil seluruh karakter dari Model
         List<Character> allCharacters = manager.getAllCharacters();
 
-        // Memeriksa apakah filter MAGE sedang aktif
         boolean filterMage = mageOnlyCheckBox.isSelected();
 
-        // Menyaring karakter berdasarkan tipe
         List<Character> displayedCharacters;
 
         if (filterMage) {
 
             displayedCharacters = allCharacters.stream()
-                    .filter(character ->
-                            character.getType() == CharacterType.MAGE)
-                    .collect(Collectors.toList());
+                .filter(character ->
+                    character.getType() == CharacterType.MAGE
+                )
+                .collect(Collectors.toList());
 
         } else {
 
             displayedCharacters = allCharacters;
         }
 
-        // Menampilkan pesan jika daftar kosong
+        // Kondisi ketika daftar karakter kosong
         if (displayedCharacters.isEmpty()) {
 
             Label emptyLabel;
@@ -216,95 +207,87 @@ public class CharacterController {
             if (filterMage && !allCharacters.isEmpty()) {
 
                 emptyLabel = new Label(
-                        "Tidak ada karakter dengan tipe MAGE."
+                    "Tidak ada karakter dengan tipe MAGE."
                 );
 
             } else {
 
                 emptyLabel = new Label(
-                        "Belum ada karakter. Silakan tambahkan karakter baru."
+                    "Belum ada karakter. Silakan tambahkan karakter baru."
                 );
             }
 
             emptyLabel.setStyle(
-                    "-fx-text-fill: #aab7ca;"
-                    + "-fx-font-size: 14px;"
-                    + "-fx-padding: 20;"
+                "-fx-text-fill: #aab7ca;"
+                + "-fx-font-size: 14px;"
+                + "-fx-padding: 20;"
             );
 
             characterCardArea.getChildren().add(emptyLabel);
 
         } else {
 
-            // Menampilkan kartu karakter
+            // Membuat kartu setiap karakter
             for (Character character : displayedCharacters) {
 
                 VBox card = new VBox(8);
 
                 card.setStyle(
-                        "-fx-background-color: #263449;"
-                        + "-fx-background-radius: 10;"
-                        + "-fx-padding: 15;"
-                        + "-fx-border-color: #475569;"
-                        + "-fx-border-radius: 10;"
+                    "-fx-background-color: #263449;"
+                    + "-fx-background-radius: 10;"
+                    + "-fx-padding: 15;"
+                    + "-fx-border-color: #475569;"
+                    + "-fx-border-radius: 10;"
                 );
 
-                Label nameLabel = new Label(
-                        character.getName()
-                );
+                Label nameLabel = new Label(character.getName());
 
                 nameLabel.setStyle(
-                        "-fx-font-size: 18px;"
-                        + "-fx-font-weight: bold;"
-                        + "-fx-text-fill: white;"
+                    "-fx-font-size: 18px;"
+                    + "-fx-font-weight: bold;"
+                    + "-fx-text-fill: white;"
                 );
 
                 Label typeLabel = new Label(
-                        "Tipe: " + character.getType()
+                    "Tipe: " + character.getType()
                 );
 
                 Label levelLabel = new Label(
-                        "Level: " + character.getLevel()
+                    "Level: " + character.getLevel()
                 );
 
                 Label hpLabel = new Label(
-                        "HP: " + character.getHitPoints()
+                    "HP: " + character.getHitPoints()
                 );
 
                 Label attackLabel = new Label(
-                        "Attack: " + character.getAttack()
-                );
-
-                Label manaLabel = new Label(
-                        "Mana: " + character.getMana()
+                    "Attack: " + character.getAttackPower()
                 );
 
                 typeLabel.setStyle("-fx-text-fill: #cbd5e1;");
                 levelLabel.setStyle("-fx-text-fill: #cbd5e1;");
                 hpLabel.setStyle("-fx-text-fill: #cbd5e1;");
                 attackLabel.setStyle("-fx-text-fill: #cbd5e1;");
-                manaLabel.setStyle("-fx-text-fill: #cbd5e1;");
 
                 card.getChildren().addAll(
-                        nameLabel,
-                        typeLabel,
-                        levelLabel,
-                        hpLabel,
-                        attackLabel,
-                        manaLabel
+                    nameLabel,
+                    typeLabel,
+                    levelLabel,
+                    hpLabel,
+                    attackLabel
                 );
 
                 characterCardArea.getChildren().add(card);
             }
         }
 
-        // Statistik tetap menghitung seluruh karakter
+        // Memperbarui jumlah karakter dan rata-rata level
         averageLevelLabel.setText(
-                String.format(
-                        "Total: %d | Rata-rata level: %.2f",
-                        manager.getTotalCharacters(),
-                        manager.getAverageLevel()
-                )
+            String.format(
+                "Total: %d | Rata-rata level: %.2f",
+                manager.getTotalCharacters(),
+                manager.getAverageLevel()
+            )
         );
     }
 }
