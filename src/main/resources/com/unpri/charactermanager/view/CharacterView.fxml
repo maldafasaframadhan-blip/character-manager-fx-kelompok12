@@ -19,6 +19,14 @@
                 <Label text="Manage your characters, roles, and levels"
                        style="-fx-text-fill: #9ca3af; -fx-font-size: 13;"/>
             </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="Filter Role:"
+                style="-fx-text-fill: #cbd5e1;"/>
+
+<ComboBox fx:id="filterCombo"
+          onAction="#handleFilter"
+          prefWidth="140"/>
         </HBox>
     </top>
 
@@ -33,9 +41,22 @@
                    style="-fx-text-fill: #f9fafb; -fx-font-size: 16; -fx-font-weight: bold;"/>
             <Separator style="-fx-background-color: #475569;"/>
 
-            <Label text="Character Name" style="-fx-text-fill: #cbd5e1; -fx-font-size: 12;"/>
-            <TextField fx:id="nameField" promptText="Enter character name" onAction="#handleSave"
-                       style="-fx-background-color: #334155; -fx-text-fill: #f9fafb; -fx-prompt-text-fill: #94a3b8; -fx-background-radius: 6; -fx-padding: 8 10;"/>
+            <HBox alignment="CENTER_LEFT">
+    <Label text="Character Name"
+           style="-fx-text-fill: #cbd5e1; -fx-font-size: 12;"/>
+
+    <Region HBox.hgrow="ALWAYS"/>
+
+    <Label fx:id="nameCounter"
+           text="0/20"
+           style="-fx-text-fill: #93c5fd; -fx-font-size: 12;"/>
+</HBox>
+
+<TextField fx:id="nameField"
+           promptText="Enter character name"
+           onAction="#handleSave"
+           onKeyPressed="#handleNameKey"
+           style="-fx-background-color: #334155; -fx-text-fill: #f9fafb; -fx-prompt-text-fill: #94a3b8; -fx-background-radius: 6; -fx-padding: 8 10;"/>
 
             <Label text="Character Type" style="-fx-text-fill: #cbd5e1; -fx-font-size: 12;"/>
             <ChoiceBox fx:id="typeChoiceBox" maxWidth="Infinity"
@@ -49,6 +70,12 @@
                     style="-fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 12; -fx-cursor: hand;">
                 <VBox.margin><Insets top="8"/></VBox.margin>
             </Button>
+            <Button fx:id="deleteButton"
+                    text="DELETE CHARACTER"
+                    maxWidth="Infinity"
+                    onAction="#handleDelete"
+                    disable="true"
+                    style="-fx-background-color: #dc2626; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 12; -fx-cursor: hand;"/>
 
             <Button fx:id="resetButton" text="RESET FORM" maxWidth="Infinity" onAction="#handleReset"
                     style="-fx-background-color: #475569; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 10 12; -fx-cursor: hand;"/>

@@ -4,6 +4,7 @@ package com.unpri.charactermanager.controller;
 import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterManager;
 import com.unpri.charactermanager.model.CharacterType;
+import javafx.scene.control.ComboBox;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -11,6 +12,8 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 
 public class CharacterController {
 
@@ -19,6 +22,9 @@ public class CharacterController {
 
     @FXML
     private ChoiceBox<CharacterType> typeChoiceBox;
+
+    @FXML
+    private ComboBox<String> filterCombo;
 
     @FXML
     private TextField levelField;
@@ -33,18 +39,42 @@ public class CharacterController {
     private Label averageLevelLabel;
 
     @FXML
+    private Label nameCounter;
+
+    @FXML
     private Button saveButton;
+
+    @FXML
+    private Button deleteButton;
 
     @FXML
     private Button resetButton;
 
     private CharacterManager manager;
+    private VBox selectedCard;
+    private Character selectedCharacter;
 
     // Inisialisasi pilihan tipe karakter
-    @FXML
+   @FXML
     public void initialize() {
-        typeChoiceBox.getItems().setAll(CharacterType.values());
-        typeChoiceBox.setValue(CharacterType.WARRIOR);
+    typeChoiceBox.getItems().setAll(CharacterType.values());
+    typeChoiceBox.setValue(CharacterType.WARRIOR);
+    filterCombo.getItems().add("SEMUA");
+
+    for (CharacterType type : CharacterType.values()) {
+    filterCombo.getItems().add(type.name());
+    }
+
+    filterCombo.setValue("SEMUA");
+
+    saveButton.setDisable(true);
+
+    nameField.textProperty().addListener(
+            (observable, oldText, newText) -> {
+                nameCounter.setText(newText.length() + "/20");
+                saveButton.setDisable(newText.trim().isEmpty());
+            }
+    );
     }
 
     // Menghubungkan Controller dengan Model
@@ -148,6 +178,44 @@ public class CharacterController {
 
     // Tombol Reset
     @FXML
+    private void handleFilter() {
+
+    if (manager == null) {
+        return;
+    }
+    refreshList();
+    }
+    private boolean matchesFilter(Character character) {
+
+    String selectedFilter = filterCombo.getValue();
+
+    if (selectedFilter == null || selectedFilter.equals("SEMUA")) {
+        return true;
+    }
+
+    return character.getType().name().equals(selectedFilter);
+    }
+
+    @FXML
+    private void handleDelete() {
+
+    if (selectedCharacter == null) {
+        return;
+    }
+
+    manager.removeCharacter(selectedCharacter.getName());
+
+    selectedCharacter = null;
+    selectedCard = null;
+
+    deleteButton.setDisable(true);
+
+    refreshList();
+
+    statusBar.setText("Karakter berhasil dihapus.");
+}
+    
+    @FXML
     public void handleReset() {
         resetForm();
         statusBar.setText("Form berhasil direset.");
@@ -158,6 +226,15 @@ public class CharacterController {
         nameField.clear();
         levelField.clear();
         typeChoiceBox.setValue(CharacterType.WARRIOR);
+    }
+
+    @FXML
+    private void handleNameKey(javafx.scene.input.KeyEvent event) {
+    if (event.getCode() == javafx.scene.input.KeyCode.ESCAPE) {
+        resetForm();
+        statusBar.setText("Form berhasil direset.");
+        event.consume();
+    }
     }
 
     // Memperbarui daftar karakter
@@ -185,8 +262,11 @@ public class CharacterController {
 
         } else {
 
-            for (Character character : manager.getAllCharacters()) {
+           for (Character character : manager.getAllCharacters()) {
 
+            if (!matchesFilter(character)) {
+              continue;
+            }
                 VBox card = new VBox(8);
 
                 card.setStyle(
@@ -196,6 +276,35 @@ public class CharacterController {
                         + "-fx-border-color: #475569;"
                         + "-fx-border-radius: 10;"
                 );
+
+                card.setOnMouseEntered(e -> {
+
+                if (card != selectedCard) {
+
+               card.setStyle(
+                "-fx-background-color: #334155;"
+                + "-fx-background-radius: 10;"
+                + "-fx-padding: 15;"
+                + "-fx-border-color: #60a5fa;"
+                + "-fx-border-radius: 10;"
+                );
+              }     
+        });
+
+                card.setOnMouseExited(e -> {
+
+                if (card != selectedCard) {
+
+                card.setStyle(
+                "-fx-background-color: #263449;"
+                + "-fx-background-radius: 10;"
+                + "-fx-padding: 15;"
+                + "-fx-border-color: #475569;"
+                + "-fx-border-radius: 10;"
+                );
+           }
+        });
+
 
                 Label nameLabel = new Label(character.getName());
 
@@ -239,6 +348,64 @@ public class CharacterController {
                         attackLabel,
                         manaLabel
                 );
+
+                card.setOnMouseClicked(e -> {
+                    if (e.getClickCount() == 2) {
+
+                nameField.setText(character.getName());
+                nameField.requestFocus();
+
+                  return;
+                }
+
+    if (selectedCard == card) {
+
+        selectedCard = null;
+        selectedCharacter = null;
+        deleteButton.setDisable(true);
+
+        card.setStyle(
+                "-fx-background-color: #263449;"
+                + "-fx-background-radius: 10;"
+                + "-fx-padding: 15;"
+                + "-fx-border-color: #475569;"
+                + "-fx-border-radius: 10;"
+        );
+
+        statusBar.setText("Siap");
+
+        return;
+    }
+
+    if (selectedCard != null) {
+
+        selectedCard.setStyle(
+                "-fx-background-color: #263449;"
+                + "-fx-background-radius: 10;"
+                + "-fx-padding: 15;"
+                + "-fx-border-color: #475569;"
+                + "-fx-border-radius: 10;"
+        );
+    }
+
+    selectedCard = card;
+    selectedCharacter = character;
+    deleteButton.setDisable(false);
+
+    card.setStyle(
+            "-fx-background-color: #4338ca;"
+            + "-fx-background-radius: 10;"
+            + "-fx-padding: 15;"
+            + "-fx-border-color: #818cf8;"
+            + "-fx-border-radius: 10;"
+    );
+
+    statusBar.setText(
+            "Dipilih: " + character.getName()
+            + " | " + character.getType()
+            + " | Lv." + character.getLevel()
+    );
+});
 
                 characterCardArea.getChildren().add(card);
             }
