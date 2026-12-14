@@ -441,6 +441,7 @@ Tidak ditemukan regresi yang mengganggu fitur Sprint 7 setelah implementasi Spri
 ---
 
 ## Struktur Folder
+```text
 character-manager-fx-kelompok12/
 │
 ├── screenshot/
@@ -498,6 +499,7 @@ character-manager-fx-kelompok12/
 ├── mvnw.cmd
 ├── pom.xml
 └── README.md
+```
 
 ## Google Docs
 
