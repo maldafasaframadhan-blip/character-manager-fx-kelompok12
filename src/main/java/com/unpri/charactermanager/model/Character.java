@@ -12,7 +12,7 @@ public class Character {
     private int attack;
     private int mana;
 
-    // Constructor utama sesuai CONTRACT.md
+    // Constructor utama
     public Character(String name, CharacterType type, int level) {
         setName(name);
         setType(type);
@@ -20,7 +20,7 @@ public class Character {
         this.mana = 0;
     }
 
-    // Constructor tambahan untuk kompatibilitas
+    // Constructor tambahan
     public Character(String name, CharacterType type) {
         this(name, type, 1);
     }
@@ -42,19 +42,28 @@ public class Character {
     }
 
     public void setName(String name) {
+
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException(
                 "Nama tidak boleh kosong."
             );
         }
 
-        if (name.trim().length() > 20) {
+        String cleanName = name.trim();
+
+        if (cleanName.length() > 20) {
             throw new IllegalArgumentException(
                 "Nama maksimal 20 karakter."
             );
         }
 
-        this.name = name.trim();
+        if (!cleanName.matches("^[\\p{L}][\\p{L} '\\-]*$")) {
+            throw new IllegalArgumentException(
+                "Nama hanya boleh berisi huruf, spasi, tanda petik, dan tanda hubung."
+            );
+        }
+
+        this.name = cleanName;
     }
 
     // Getter dan setter tipe
@@ -63,6 +72,7 @@ public class Character {
     }
 
     public void setType(CharacterType type) {
+
         if (type == null) {
             throw new IllegalArgumentException(
                 "Tipe karakter tidak boleh kosong."
@@ -84,6 +94,7 @@ public class Character {
     }
 
     public void setLevel(int level) {
+
         if (level < 1 || level > 99) {
             throw new IllegalArgumentException(
                 "Level harus antara 1 sampai 99."
@@ -100,6 +111,7 @@ public class Character {
         calculateStats();
     }
 
+    // Getter statistik
     public int getHitPoints() {
         return hitPoints;
     }
@@ -116,7 +128,9 @@ public class Character {
         return mana;
     }
 
+    // Setter mana
     public void setMana(int mana) {
+
         if (mana < 0) {
             throw new IllegalArgumentException(
                 "Mana tidak boleh negatif."
@@ -126,6 +140,7 @@ public class Character {
         this.mana = mana;
     }
 
+    // Memeriksa apakah karakter masih hidup
     public boolean isAlive() {
         return hitPoints > 0;
     }
@@ -145,6 +160,7 @@ public class Character {
     // Karakter dianggap sama berdasarkan nama
     @Override
     public boolean equals(Object obj) {
+
         if (this == obj) {
             return true;
         }
