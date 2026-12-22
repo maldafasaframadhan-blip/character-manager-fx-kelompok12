@@ -221,9 +221,14 @@ character-manager-fx-kelompok12/
 └── README.md
 ```
 
-## Google Docs
+## Dokumen Analisis (Bagian D)
 
-Link Google Docs TP19: [https://docs.google.com/document/d/1kX0RXPm7JedemxsCfAxNHqKBJvqXkNEo/edit?usp=sharing&ouid=113216203787356568782&rtpof=true&sd=true]
+[JavaVisual_TP19_253303621220_KarynNatashiaSiregar](https://docs.google.com/document/d/1kX0RXPm7JedemxsCfAxNHqKBJvqXkNEo/edit?usp=sharing&ouid=113216203787356568782&rtpof=true&sd=true)
+
+## Identitas
+
+- **Nama Lengkap:** Karyn Natashia Siregar
+- **NIM:** 253303621220
 
 ```
 
