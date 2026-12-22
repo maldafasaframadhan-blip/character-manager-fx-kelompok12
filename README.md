@@ -4,13 +4,13 @@ Aplikasi pengelolaan karakter RPG berbasis JavaFX yang dikembangkan menggunakan 
 
 Proyek ini merupakan pengembangan dari Character Manager v0.6 berbasis Swing menjadi Character Manager v0.7 berbasis JavaFX dan FXML.
 
-## 1. Anggota Kelompok
+## 1. Anggota dan Peran Kelompok
 
-| Nama | Peran | Branch |
-|---|---|---|
-| Karyn Natashia Siregar | Model Manager | `feature/model` |
-| Purnama Sari | View Manager | `feature/view` |
-| M. Aldafa Saf Ramadhan | Controller Manager | `feature/controller` |
+| Nama | NIM | Peran | Username GitHub | Branch |
+|---|---|---|---|---|
+| Karyn Natashia Siregar | 253303621220 | Model Manager | siregarkarin8 | `feature/model` |
+| Purnama Sari | 253303621208 | View Manager | PurnamaSari2526-dp | `feature/view` |
+| M. Aldafa Saf Ramadhan | 253303621214 | Controller Manager | maldafasaframadhan-blip | `feature/controller` |
 
 ## 2. Teknologi yang Digunakan
 
@@ -257,18 +257,15 @@ Setiap bagian dikembangkan secara terpisah dan diintegrasikan melalui Pull Reque
 | View (Purnama) | [PR View 1](https://github.com/maldafasaframadhan-blip/character-manager-fx-kelompok12/pull/3) | [PR View 2](https://github.com/maldafasaframadhan-blip/character-manager-fx-kelompok12/pull/8) |
 | Controller (Aldafa) | [PR Controller 1](https://github.com/maldafasaframadhan-blip/character-manager-fx-kelompok12/pull/1) | [PR Controller 2](https://github.com/maldafasaframadhan-blip/character-manager-fx-kelompok12/pull/5) |
 
-### Dokumentasi Review
-
-Bukti review: [Masukkan bukti atau link review].
 
 ## 13. Dokumentasi Tugas Individu dan Kelompok
 
 | Keterangan | Anggota | Dokumentasi |
 |---|---|---|
-| Gabungan Kelompok | Semua Anggota | [Dokumentasi Gabungan](https://1drv.ms/w/c/EF681E4F4E3CE288/IQANAL5MeEs5SbUkECCbRYoOAY4usUAdMhwSX5c2_SFFxYE?e=L2Dyrc) |
-| Individu | Karyn Natashia Siregar | [Dokumentasi Karyn](https://1drv.ms/w/c/EF681E4F4E3CE288/IQAt9go0az6EQbe7lMz2K0GuASzfH6Y45cIut45pyWXKUOU?e=sVnmZU) |
-| Individu | Purnama Sari | [Dokumentasi Purnama](https://1drv.ms/w/c/EF681E4F4E3CE288/IQCNtJHF-lS4TIsJ4jH1cBJmAVqMQN8Z39cyI024CJm7Pjk?e=fANdKt) |
-| Individu | M. Aldafa Saf Ramadhan | [Dokumentasi Aldafa](https://1drv.ms/w/c/EF681E4F4E3CE288/IQDmU-IrrBBtSIA3Qaw07y9zAQa4D15EyUP7JmDWgx7yY1A?e=ctaPjB) |
+| Gabungan Kelompok | Semua Anggota | [Dokumentasi Gabungan](https://docs.google.com/document/d/1zsB1DSxmoEU321tFJd3hzM-dCVa8aB84jLGz2ApWki0/edit?usp=sharing) |
+| Individu | Karyn Natashia Siregar | [Dokumentasi Karyn](https://docs.google.com/document/d/1mIrCRYalbnaLOna63cA488u5i968HiCoG-2e7m22AD0/edit?usp=sharing) |
+| Individu | Purnama Sari | [Dokumentasi Purnama](https://docs.google.com/document/d/1aprwhyUdNKxO88_mKEv3FZDkFwgfymhq6yLSD__vgt0/edit?usp=sharing) |
+| Individu | M. Aldafa Saf Ramadhan | [Dokumentasi Aldafa](https://docs.google.com/document/d/17kctl7-xM76_iUjfcn4SrU_POXxEImn_6D5DCZ_BKxE/edit?usp=sharing) |
 
 ## 14. Kesimpulan
 
